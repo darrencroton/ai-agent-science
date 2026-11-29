@@ -20,9 +20,9 @@ What the paper may cite, at what version, and what it may not. `python3 <install
 # data/               fixed      cite    # files the paper reads as they are
 # campaign-findings/  fixed      cite    # pinned copies of investigations' findings (skills/paper/evidence.md)
 notes/              fixed      cite    # the author's confirmed testimony
-paper/lit/          fixed      cite    # a note records a reading; a trace names the location in the paper
+paper/lit/web/      fixed      cite    # a web source with no key; its dated note is the pinned record
 paper/checks/       fixed      cite    # the agent's own read-only checks
-paper/lit/reports/  -          never   # agent-written answers to literature questions
+paper/lit/          -          never   # agent-written notes and reports; a paper is cited by its `refs.bib` key
 paper/              -          never   # agent-written memory and indexes, never a source
 manuscript/         -          never   # the draft is never a source
 ```
@@ -56,7 +56,7 @@ Not yet chosen; `main.tex` uses a plain `article` class. To choose one, and to s
 | Path | Holds |
 |---|---|
 | `paper/` | the memory files: `STATE.md`, `outline.md`, `claims.md`, `open-questions.md`, `journal.md`, and the reference files `style.md`, `venue.md` and `field.md` once built |
-| `paper/lit/` | the literature notebook; `pdf/` holds fetched full texts and is gitignored |
+| `paper/lit/` | the literature notebook; `web/` holds notes on web sources, `pdf/` holds fetched full texts and is gitignored |
 | `paper/ingest/` | agent-written indexes of the sources: never a source |
 | `paper/checks/` | the agent's own read-only checks, one directory each, with script, command and output |
 | `paper/reviews/` | one directory per milestone review |

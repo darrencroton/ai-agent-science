@@ -207,6 +207,11 @@ class TestParsing(unittest.TestCase):
         )
         self.assertEqual([t.line for t in got], [2, 4, 5])
 
+    def test_only_an_indented_comment_continues_a_trace(self):
+        text = "% src: a.c:1\n%\tmore\n%   also\n% (a note)\n%  not here\n"
+        (got,) = traces.parse_traces("f", text)
+        self.assertEqual(got.text, "a.c:1 more also")
+
 
 class TestLint(Workspace):
     def lint(self, text):
@@ -403,6 +408,27 @@ class TestQuotes(Workspace):
 
 
 class TestListAndLost(Workspace):
+    def test_default_sections_follow_main_tex_input_order(self):
+        self.write(
+            "manuscript/main.tex",
+            "% \\input{sections/a}\n\\input{sections/z.tex}\n\\include{sections/m}\n",
+        )
+        for name in ("a", "m", "z"):
+            self.section("", f"{name}.tex")
+        _, out, _ = self.run_cmd("list")
+        self.assertEqual(out.strip().splitlines()[-1], "0 traces, 0 gaps in 4 files")
+        self.assertEqual(
+            traces.find_files([]),
+            [
+                "manuscript/main.tex",
+                "manuscript/sections/z.tex",
+                "manuscript/sections/m.tex",
+                "manuscript/sections/a.tex",
+            ],
+        )
+        self.commit()
+        self.assertEqual(traces.find_files([], "HEAD")[1], "manuscript/sections/z.tex")
+
     def test_list_counts_and_rev(self):
         p = self.section("A.\n% src: code/src/a.c:1\nB \\gap{todo}{later}\n")
         self.commit()
@@ -609,6 +635,28 @@ class TestSample(Workspace):
         first = out.splitlines()[0]
         line = int(first.split()[1].split(":")[1])
         self.assertIn(f"{line + 1:>5}  ", out)
+
+    def test_sample_all_is_every_trace_in_file_order(self):
+        self.section(
+            "% src: notes/n.md\nFirst.\n% src: code/src/a.c:1\nSecond.\n% src: code/src/a.c:2\nThird.\n"
+        )
+        code, out, _ = self.run_cmd("sample", "all")
+        self.assertEqual(code, 0)
+        self.assertEqual(out.strip().splitlines()[-1], "3 of 3 traces")
+        heads = [l for l in out.splitlines() if l.startswith("[")]
+        self.assertEqual(
+            [h.split()[2] for h in heads],
+            ["notes/n.md", "code/src/a.c:1", "code/src/a.c:2"],
+        )
+        self.assertEqual(self.run_cmd("sample", "some")[0], 2)
+
+    def test_sample_excerpt_runs_past_stacked_comments_to_the_sentence(self):
+        stack = "".join(f"%   continuation {i}\n" for i in range(6))
+        self.section(f"% src: notes/n.md\n{stack}The sentence.\nNext.\nMore.\nFar.\n")
+        _, out, _ = self.run_cmd("sample", "all")
+        self.assertIn("The sentence.", out)
+        self.assertIn("More.", out)
+        self.assertNotIn("Far.", out)
 
     def test_sample_more_than_there_are_and_bad_n(self):
         self.section("% src: notes/n.md\nOnly.\n")

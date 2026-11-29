@@ -69,7 +69,7 @@ The notebook is the directory the caller names: `paper/lit/` in a paper, with Bi
 <notebook>/
   index.md           one row per paper that has entered play, read or not
   <bibcode>.md       a note, only for a paper read in depth
-  web-<slug>.md      a note for a web source
+  web/<slug>.md      a note for a web source
   reports/<slug>.md  one per question answered: the queries run (the empty ones too), what was found
   pdf/               fetched full texts, never committed (copyright, size): gitignored in a paper workspace
 ```
@@ -87,9 +87,9 @@ The notebook is the directory the caller names: `paper/lit/` in a paper, with Bi
 
 **A note** is named for the bibcode exactly as ADS writes it (`2013ARA&A..51..511K.md`; quote it in a shell) and exists for every paper read in depth, and for a partial reading worth quoting. It holds the read date and the ADS link; two or three sentences on what the paper does; one paragraph on why it matters here; an extracted-values table (value, where in the paper, notes); and caveats. **Everything a note records is a quotation or a value with its location**: the words copied, not paraphrased, with the page, table, equation or section, and a figure read-off labelled as an estimate. Caveats (sample limits, cosmology, IMF, mass definition, aperture, resolution) name where the paper states them. A note an agent wrote is a lead and never a source; it exists so that the quotation and its conventions are to hand.
 
-**A web source** gets `web-<slug>.md`, with the URL, the date fetched, a statement of confidence (*read from the page itself*, or the lower *recovered only through a search index*: the page was not seen), and the page's words quoted with where on the page (heading, table, line). Pages change, so the date is part of the record.
+**A web source** gets `web/<slug>.md`, with the URL, the date fetched, a statement of confidence (*read from the page itself*, or the lower *recovered only through a search index*: the page was not seen), and the page's words quoted with where on the page (heading, table, line). Pages change, so the date is part of the record.
 
-**Tracing to the literature.** A trace leads with the paper and its location: the `refs.bib` key, then page, table or equation (`skills/paper/workspace.md`, *Trace forms*), and it may name the note where the quotation and caveats are recorded. The checker opens the paper, not the note. A web source with no key is the exception: its note, with the URL, the date and the quoted text, is the pinned record, and the trace points at the note.
+**Tracing to the literature.** A trace leads with the paper and its location: the `refs.bib` key, then page, table or equation (`skills/paper/workspace.md`, *Trace forms*). The checker opens the paper, not its note in the notebook. A web source with no key is the exception: its note, with the URL, the date and the quoted text, is the pinned record, and the trace points at the note.
 
 ## BibTeX and fetching
 

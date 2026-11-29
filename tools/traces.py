@@ -2,7 +2,7 @@
 """Trace inventory and lint for a paper workspace. Python standard library only.
 
 Every checkable sentence of the paper carries a `% src:` comment naming its
-primary source (a "trace") or a `\\gap{kind}{note}` marker. Six commands read
+primary source (a "trace") or a `\\gap{kind}{note}` marker. Seven commands read
 them, from the workspace root (the working directory):
 
     traces.py list  [--rev REV] [files...]   every trace and gap, one per line, and the gaps counted by kind
@@ -13,10 +13,11 @@ them, from the workspace root (the working directory):
     traces.py stale [files...]               sections changed since their check stamp
     traces.py moved [--from OLD] [--to NEW] ROOT [files...]
                                              traces anchored in files of ROOT that changed
-    traces.py sample [--seed S] N [files...] N traces drawn at random, with their TeX
+    traces.py sample [--seed S] N|all [files...]
+                                             N traces drawn at random, or all in file order, with their TeX
 
-Files default to manuscript/main.tex, manuscript/sections/*.tex and
-manuscript/figures/*.tex; a directory stands for its *.tex files (not its
+Files default to manuscript/main.tex, manuscript/sections/*.tex (in the order
+main.tex inputs them) and manuscript/figures/*.tex; a directory stands for its *.tex files (not its
 subdirectories). Text inside a `verbatim` or `lstlisting` environment, or in
 `\\verb` or `\\lstinline` between delimiters (options allowed), is shown to the reader, not said
 by the paper, and is skipped. These four are recognised by pattern and nothing
@@ -29,8 +30,9 @@ every file.
 
 A trace is a comment `% src: ...` or `% src (qualifier): ...`, on its own line
 or beside a sentence. On its own line it continues over the following comment
-lines that are not themselves a `% src` or `% checked:` line. Its identity,
-for `lost`, is its whitespace-normalised text, qualifier included.
+lines whose `%` is followed by at least two spaces or a tab, other than a `% src` or
+`% checked:` line; any other comment line ends it. Its identity, for `lost`,
+is its whitespace-normalised text, qualifier included.
 
 `lint` needs a fenced block labelled `sources` in AGENTS.md, one line per root:
 
@@ -114,8 +116,11 @@ import sys
 MAIN, SECTIONS = "manuscript/main.tex", "manuscript/sections/"
 DEFAULTS = (MAIN, SECTIONS + "*.tex", "manuscript/figures/*.tex")
 BIB = "manuscript/refs.bib"
+INPUT_RE = re.compile(r"\\(?:input|include)\s*\{([^}]*)\}")
 SRC_RE = re.compile(r"(?<!\\)%\s*src(?:\s*\(([^)]*)\))?\s*:(.*)$")
 STAMP_RE = re.compile(r"^\s*%\s*checked:\s*(\d{4}-\d{2}-\d{2})")
+# a comment line indented under a trace: `%` then at least two spaces or a tab
+CONT_RE = re.compile(r"^\s*%(?:  |\t)")
 CITE_RE = re.compile(
     r"\\(?:cite|citet|citep|citealt|citealp|citeauthor|citeyear|citeyearpar)"
     r"\*?\s*(?:\[[^\]]*\]\s*){0,2}\{([^}]*)\}"
@@ -199,7 +204,7 @@ def parse_traces(path, text):
         if lines[i].lstrip().startswith("%"):
             while (
                 i + 1 < len(lines)
-                and lines[i + 1].lstrip().startswith("%")
+                and CONT_RE.match(lines[i + 1])
                 and not src_match(lines[i + 1])
                 and not STAMP_RE.match(lines[i + 1])
             ):
@@ -314,6 +319,26 @@ def tree_at(rev):
     return sorted(out.split("\0")[:-1])
 
 
+def in_input_order(hits, rev=None):
+    """`hits` (section files) in the order manuscript/main.tex first \\input or
+    \\include's them, as read at `rev`; the files it does not input follow,
+    sorted. Their order as given if main.tex cannot be read."""
+    try:
+        text = strip_comments(blank_verbatim(read(MAIN, rev)))
+    except (Error, OSError):
+        return hits
+    base = os.path.dirname(MAIN)
+    order = []
+    for m in INPUT_RE.finditer(text):
+        name = m.group(1).strip()
+        name = name if name.endswith(".tex") else name + ".tex"
+        for path in (os.path.normpath(os.path.join(base, name)), name):
+            if path in hits and path not in order:
+                order.append(path)
+                break
+    return order + sorted(h for h in hits if h not in order)
+
+
 def find_files(specs, rev=None, strict=True):
     """The .tex files named by `specs` (the defaults if none), now or at `rev`."""
     names = tree_at(rev) if rev else None
@@ -327,6 +352,8 @@ def find_files(specs, rev=None, strict=True):
             hits = sorted(
                 glob.glob(spec + "/*.tex") if os.path.isdir(spec) else glob.glob(spec)
             )
+        if not specs and spec == SECTIONS + "*.tex":
+            hits = in_input_order(hits, rev)
         if specs and not hits and strict:
             raise Error(f"no such .tex file or directory: {spec}")
         out += [h for h in hits if h not in out]
@@ -1015,23 +1042,37 @@ def cmd_moved(args):
 
 def cmd_sample(args):
     """An audit sheet: traces chosen by the tool, not the agent, each with the
-    TeX it stands in (its own lines and the next few), so that the author can
-    read each beside its source. The seed is printed so that a sheet can be
-    drawn again."""
-    if args.n < 1:
-        raise Error("N must be at least 1")
+    TeX it stands in (from its line through the comment lines after it, and the
+    next three lines), so that the author can read each beside its source. The
+    seed is printed so that a sheet can be drawn again. `all` takes every
+    trace, in file order, and needs no seed."""
+    every = args.n == "all"
+    if not every:
+        try:
+            count = int(args.n)
+        except ValueError:
+            count = 0
+        if count < 1:
+            raise Error(f"N must be a positive integer or 'all', not {args.n!r}")
     data = load(args.files)
     pool = [t for traces_, _, _ in data.values() for t in traces_]
     seed = (
         args.seed if args.seed is not None else random.SystemRandom().randrange(10**6)
     )
-    chosen = sorted(random.Random(seed).sample(pool, min(args.n, len(pool))))
+    if every:
+        chosen = pool
+    else:
+        chosen = sorted(random.Random(seed).sample(pool, min(count, len(pool))))
     lines = {path: read(path).splitlines() for path in {t.file for t in chosen}}
     for k, t in enumerate(chosen, 1):
         print(f"[{k}] {t.file}:{t.line}  {t.text}")
-        for i in range(t.line - 1, min(t.line + 4, len(lines[t.file]))):
-            print(f"    {i + 1:>5}  {lines[t.file][i]}")
-    print(f"{len(chosen)} of {len(pool)} traces, seed {seed}")
+        rows = lines[t.file]
+        end = t.line
+        while end < len(rows) and rows[end].strip().startswith("%"):
+            end += 1
+        for i in range(t.line - 1, min(end + 3, len(rows))):
+            print(f"    {i + 1:>5}  {rows[i]}")
+    print(f"{len(chosen)} of {len(pool)} traces" + ("" if every else f", seed {seed}"))
     return 0
 
 
@@ -1074,7 +1115,9 @@ def main(argv=None):
     p.add_argument("files", nargs="*")
     p = sub.add_parser("sample")
     p.set_defaults(fn=cmd_sample)
-    p.add_argument("n", type=int, help="how many traces to draw")
+    p.add_argument(
+        "n", help="how many traces to draw at random, or 'all' for every one"
+    )
     p.add_argument("--seed", type=int, help="draw the same sheet again")
     p.add_argument("files", nargs="*")
     args = ap.parse_args(argv)

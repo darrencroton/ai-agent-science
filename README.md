@@ -11,9 +11,9 @@ A paper is verifiable when four things hold:
 1. Every checkable sentence has its source beside it, reached in one step, or a visible gap where the source is missing.
 2. A gap that reaches the typesetter fails the final build.
 3. Someone other than the writer has opened each source and compared it with the sentence, and the record says when and at which version of the text.
-4. The author can audit a random sample of sentences beside their sources, and see which text has changed since it was checked.
+4. The author has read every traced sentence beside its source, and can see which text has changed since it was checked.
 
-An agent writes fast and is poor at finding its own errors, and the author's attention is the scarce resource. So the toolkit makes the unverified visible, keeps what the author must read short, and never certifies anything itself. The author is the gate.
+An agent writes fast and is poor at finding its own errors, and the author's attention is the scarce resource. So the toolkit makes the unverified visible, puts the author's attention on decisions and on the sources rather than on proofreading, and never certifies anything itself. The author is the gate.
 
 The mechanism is one comment beside each checkable sentence in the manuscript source (a *trace*), or a marker that prints loudly in a draft and fails the build in final mode (a *gap*):
 
@@ -29,7 +29,7 @@ The residual is below the noise \gap{number}{command that would measure the resi
 - **Says why the work was done**, what is settled and what is still open. The agent asks before it proposes any claim.
 - **Decides** the argument, which results the paper shows, the framing and the voice. The agent proposes and asks, each question with a recommendation.
 - **Reads and confirms.** The author reads `paper/STATE.md` (what is true today and what the paper still needs), `paper/open-questions.md` and the PDF, and confirms what the agent has written down as theirs: the intent, the argument and each decision. Nothing counts as the author's until they have confirmed it.
-- **Audits** a random sample of sentences beside their sources before submitting.
+- **Audits** the paper before submitting by reading every traced sentence beside its source (`tools/traces.py sample all`).
 
 The agent does the legwork: it reads the material, searches the literature, drafts from sources it has opened, and keeps the record. It does not run the analysis or produce results, beyond small recorded checks of what is already there, such as a count. Results come from the scientist, or from a separate investigation whose findings arrive with their records.
 
@@ -40,7 +40,7 @@ The agent does the legwork: it reads the material, searches the literature, draf
 | `paper` | Writes a paper in its own workspace, from the first questions to the reply to the journal's referee. It calls the other three. | It makes its own workspace |
 | `literature` | Answers five questions through ADS/SciX, the NASA Astrophysics Data System: has this been done; what is the closest prior work and what did it leave open; what supports or contradicts a claim; what values can be compared, and under which conventions; where a dataset or tool came from. Exports BibTeX from an authority, never composed. | Yes |
 | `readers` | Four independent readers, each a brief for a fresh context that did not write what it reads. The checker asks whether each sentence says what its source says. The challenger asks whether a claim follows from its test. The referee asks what a journal would object to. The stylist asks whether the text communicates. | Yes, on any document, claim or result |
-| `frame` | Turns an idea into a question that could be answered: the claim as one testable sentence, what it rests on and what is missing, what the literature says, two or three framings, and the test that would settle it. | Yes, with no workspace |
+| `frame` | Turns an idea into a question that could be answered: the claim as one testable sentence, what it rests on and what is missing, what the literature says, two or three framings, the test that would settle it, and questions for its owner. | Yes, with no workspace |
 
 ## How a paper is written with it
 
@@ -99,8 +99,8 @@ Each brief opens with what it must be given, and `skills/readers/SKILL.md` lists
 **The tools** use only the Python standard library.
 
 - `tools/ads.py` searches ADS/SciX and writes BibTeX as ADS returns it. It needs an [ADS/SciX API token](https://ui.adsabs.harvard.edu/user/settings/token).
-- `tools/traces.py` lists the traces and gaps in a manuscript and checks their form: that a path a trace names exists at its recorded version and may be cited, and that each citation key is known. It looks for each quoted phrase in the sources it can read, reports which traces a change lost, and reports which manuscript files have changed since the check stamp last committed in them. It also draws the random sample for the author's audit. It does not judge whether a source supports its sentence: that is the independent reader's job. Its `--help` is the full specification.
-- `skeleton/paper-workspace/manuscript/scipaper.sty` provides the gap.
+- `tools/traces.py` lists the traces and gaps in a manuscript and checks their form: that a path a trace names exists at its recorded version and may be cited, and that each citation key is known. It looks for each quoted phrase in the sources it can read, reports which traces a change lost, and reports which manuscript files have changed since the check stamp last committed in them. It also lists every trace with its sentence for the author's audit, and draws a random sample that tests a reader's check. It does not judge whether a source supports its sentence: that is the independent reader's job. Its `--help` is the full specification.
+- `skeleton/paper-workspace/manuscript/scipaper.sty` provides the gap, and the journal-name macros (`\mnras`, `\apj`, ...) that ADS records use, for a class that does not define them.
 
 ## Scope and limits
 
@@ -114,11 +114,11 @@ Each brief opens with what it must be given, and `skills/readers/SKILL.md` lists
 
 ## Getting started
 
-You need an agent harness as described at the top, Python 3.8 or newer and git. Writing a paper also needs a LaTeX distribution with `latexmk` and the `xcolor` and `marginnote` packages. The procedures call `curl` (to fetch references and full texts), `latexpand` and `latexdiff` (for the bundle sent to the journal and the reply to its referee) and Ghostscript (for EPS figures).
+You need an agent harness as described at the top, Python 3.8 or newer and git. Writing a paper also needs a LaTeX distribution with `latexmk` and the `xcolor`, `marginnote`, `graphicx` and `natbib` packages. The procedures call `curl` (to fetch references and full texts), `latexpand` and `latexdiff` (for the bundle sent to the journal and the reply to its referee) and Ghostscript (for EPS figures).
 
 1. Clone this repository somewhere permanent. That directory is the *installation root*.
 2. Link each of `skills/paper`, `skills/literature`, `skills/readers` and `skills/frame` into your harness's skills directory. `skills/_shared/` is read by the skills and is not linked.
-3. Give `tools/ads.py` an ADS/SciX token: in the macOS Keychain under the service `nasa-ads-api-token`, in `$ADS_API_TOKEN`, or in `~/.ads/dev_key`.
+3. Give `tools/ads.py` an ADS/SciX token: in the macOS Keychain under the service `nasa-ads-api-token`, in `$ADS_API_TOKEN`, or in `~/.ads/dev_key`. `$ADS_DEV_KEY` and `$SCIX_API_TOKEN` are also read, and `$SCI_PAPER_ADS_BASE` points the tool at another host serving the same API.
 4. Ask the agent to start a paper, for example: "Start a paper with the paper skill. The analysis is in this repository; two of the three results are final."
 
 The agent follows `skills/paper/start.md`. It copies the scaffold to a new directory, makes it a git repository, links or copies the sources in, and asks why the work was done, what is still open and who the paper is for before it proposes any claim. Later sessions need no command: a session started in the workspace reads `paper/STATE.md` and picks up from there.

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this toolkit, please cite the archived release."
+title: "ai-agent-science"
+abstract: "Agent skills for a scientist who writes a journal paper with an AI agent and wants to be able to answer for every sentence in it: Markdown that tells the agent how to work, two small Python tools (one for the literature, one for the traces) and one LaTeX package."
+type: software
+authors:
+  - family-names: Croton
+    given-names: Darren J.
+    affiliation: "Swinburne University of Technology"
+version: "1.0"
+date-released: "2026-11-29"
+license: MIT
+repository-code: "https://github.com/darrencroton/ai-agent-science"
+keywords:
+  - scientific writing
+  - AI agents
+  - provenance
+  - LaTeX

@@ -30,6 +30,10 @@ Fetch what is not on hand into `paper/lit/pdf/` (gitignored), named by key, so t
 
 Where the sources disagree (two papers differ in register, a note contradicts what the papers do), say so and put the disagreements to the author in one message, each with a recommendation, then settle the sheet. The sheet is rewritten whole when its sources change.
 
+## The author's edits
+
+What the author changes in the manuscript is the most direct evidence of their voice, and outranks the papers the sheet was built from. Once the author's edits are committed, the session reads them against the sheet. An edit that shows a preference becomes a rule, or amends one, with its before and after as the example, in a part of the sheet headed as the author's own and read first. Until the author confirms it, such a rule is marked provisional and shown to them with the edit it comes from. A rule an edit contradicts is changed or removed, the newer winning; where the intent is unclear, the author is asked, with the two examples side by side. A habit the author has corrected is not written again. The sheet keeps rules, not a log of edits (git holds the edits), so that it stays within its length and is read whole. A word absent from the corpus is not evidence of a dislike: a *To avoid* entry inferred from absence says so, and the author's own use of the word removes it.
+
 ## Testing it
 
-Give a drafter only the sheet and a paragraph's content. If the author must restyle the result, the sheet lacks an example for that kind of paragraph: add one. A passage the author rewrites for its voice during revision is the same signal: it replaces the example of its kind.
+Give a drafter only the sheet and a paragraph's content. If the author must restyle the result, the sheet lacks an example for that kind of paragraph: add one. A passage the author rewrites for its voice during revision is the same signal (*The author's edits*).

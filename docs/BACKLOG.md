@@ -18,6 +18,8 @@ Small, real items that are not being done now and must not be forgotten. The too
 
 **The trigger for a check, in use.** A check is due "before anything rests on the text" (`skills/paper/draft.md`, *How settled the text is*). The rule is new and untried: watch whether agents defer checks too long or check too early, and tighten the wording from what happens.
 
+**A tool for repetition between sections.** A paper's structure review used a script listing the phrases and near-identical sentences its sections share; it was written for that paper, and the stylist's structure mode now allows such a check under `paper/checks/`. It waits because repetition is a judgement, not a silent failure (`docs/VISION.md`, principle 5). The trigger is a second paper writing the same script.
+
 ## Shown by use
 
 Gaps that use has already shown; they wait only for the next round of toolkit changes, for the owner's review.

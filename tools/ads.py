@@ -10,12 +10,14 @@ Five commands over the ADS v1 API:
     export <bibcode> [...]     verbatim BibTeX from the ADS export endpoint
 
 Everything but `export` prints JSON on stdout. `export` prints BibTeX exactly
-as ADS returned it, because core rule 2 (skills/_shared/core.md) says a
-refs.bib entry is never composed or adjusted. It is the path for anything ADS
-holds; the literature skill gives the arXiv and DOI exports for the rest. Where
-ADS answers a list of bibcodes with 404, as it does when it cannot find one of
-them, each is exported on its own, so that the others still arrive and the one
-it does not hold is named.
+as ADS returned it (when bibcodes are exported one at a time, a newline is
+added to any nonempty answer that lacks one, so that each entry starts on its own
+line), because core rule 2 (skills/_shared/core.md) says a refs.bib entry is
+never composed or adjusted.
+`export` is the path for anything ADS holds; the literature skill gives the
+arXiv and DOI exports for the rest. Where ADS answers a list of bibcodes with
+404, as it does when it cannot find one of them, each is exported on its own,
+so that the others still arrive and the one it does not hold is named.
 
 Token resolution, in order, so it works on a laptop and on OzSTAR or NERSC
 alike:
@@ -127,7 +129,8 @@ def _find_token():
     except OSError:
         pass
     raise AdsError(
-        "no ADS/SciX token found. Register free at https://scixplorer.org, then\n"
+        "no ADS/SciX token found. Register free at "
+        "https://ui.adsabs.harvard.edu/user/settings/token, then\n"
         f'  security add-generic-password -a "$USER" -s {KEYCHAIN_SERVICE} -w <token>\n'
         "or export ADS_API_TOKEN=<token>."
     )
