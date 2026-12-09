@@ -99,6 +99,7 @@ Each brief opens with what it must be given, and `skills/readers/SKILL.md` lists
 **The tools** use only the Python standard library.
 
 - `tools/ads.py` searches ADS/SciX and writes BibTeX as ADS returns it. It needs an [ADS/SciX API token](https://ui.adsabs.harvard.edu/user/settings/token).
+- `tools/published.py` finds what an arXiv preprint became (a journal, a conference's proceedings, a workshop) where ADS still lists it as a preprint, and prints the published record's BibTeX, refusing a record whose title or first author differs from the preprint's.
 - `tools/traces.py` lists the traces and gaps in a manuscript and checks their form: that a path a trace names exists at its recorded version and may be cited, and that each citation key is known. It looks for each quoted phrase in the sources it can read, reports which traces a change lost, and reports which manuscript files have changed since the check stamp last committed in them. It also lists every trace with its sentence for the author's audit, and draws a random sample that tests a reader's check. It does not judge whether a source supports its sentence: that is the independent reader's job. Its `--help` is the full specification.
 - `skeleton/paper-workspace/manuscript/scipaper.sty` provides the gap, and the journal-name macros (`\mnras`, `\apj`, ...) that ADS records use, for a class that does not define them.
 

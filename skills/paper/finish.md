@@ -2,7 +2,7 @@
 
 Making the paper ready for the author to submit. Read it when the author says the paper is ready, and again before a revision goes back. Each step points to where it is done; submission itself is the author's act.
 
-1. **Every trace checked.** `tools/traces.py lint` reports nothing, each phrase `quotes` reports has been looked at, `stale` reports every file checked since its last change, and `paper/STATE.md` marks no section *draft*. A source pinned `git:` or `fixed` that has moved since a stamp has its traces re-checked first (`skills/paper/revise.md`, step 8), since `stale` compares only the manuscript.
+1. **Every trace checked.** `tools/traces.py lint` reports nothing, each phrase `quotes` reports has been looked at, `stale` reports every file checked since its last change, and `paper/STATE.md` marks no section *draft*. A source pinned `git:` or `fixed` that has moved since a stamp has its traces re-checked first (`skills/paper/revise.md`, step 8), since `stale` compares only the manuscript. Every reference still cited as a preprint is checked for a published version (`tools/published.py check --bib manuscript/refs.bib`), and switched where the author agrees, its citations re-read in the published text.
 2. **The framing check** (`skills/paper/sections.md`, *Framing*) on the title, abstract, introduction and conclusions.
 3. **The reads.** The stylist's milestone read and the author's full read are disposed of (`skills/paper/revise.md`).
 4. **The author's audit.** The author reads every trace beside its source (`tools/traces.py sample all`, in file order). A trace that fails sends its section back for a full check (`skills/paper/revise.md`, step 8), and the author reads that section's traces again when it returns.
