@@ -4,8 +4,6 @@ Small, real items that are not being done now and must not be forgotten. The too
 
 ## Waiting for friction
 
-**A literature route beyond ADS.** Deferred on purpose (*Decided against*, the row *Tools for fields beyond astronomy*). ADS holds arXiv and much beyond astronomy, and the skill's arXiv and DOI export fallbacks serve other fields (`skills/literature/SKILL.md`, *BibTeX and fetching*). The trigger is a paper whose literature neither ADS nor the web reaches; the smallest form is a paragraph in the skill on searching another index, not a second tool. One paper outside astronomy has been drafted with ADS and DOI exports alone, so the trigger has not fired.
-
 **Installing for a second user.** The README's *Getting started* has been followed only by the toolkit's owner. The test, when someone else installs it, is that they get from the README to a started paper without help; what they trip on decides the fix.
 
 **A values file for the numbers a paper reports.** Proposed in the review of the toolkit on 2026-11-27 and held: a file of values written by a read-only script from the scientist's outputs, with a macro in the text, so that a number is never typed. No paper has yet shown the need, and a value's version, convention and meaning would still need a reader. The trigger is a results paper whose outputs are stable and machine-readable and whose numbers a check finds mistyped or stale.
@@ -15,6 +13,8 @@ Small, real items that are not being done now and must not be forgotten. The too
 **Showing in the PDF which text is unchecked.** A sketch prints its own gap, and `tools/traces.py stale` says which files are checked, but a draft reads in the PDF like checked text. Declined in the review of 2026-11-27 because it needs a build mechanism; the PDF is handed over with `stale`'s report instead (`skills/paper/draft.md`). The trigger is a reader misled by it.
 
 **What the trace tool reads as shown text.** `tools/traces.py` recognises `verbatim`, `lstlisting`, `\verb` and `\lstinline` by pattern, and its help says so. It can misread a closing bracket inside a braced option of `\lstinline`, and a listing made by a custom command is read as the paper's own text. The trigger is a manuscript that uses one.
+
+**`moved` naming a line anchor whose line changed.** At a re-pin, a line-numbered trace can pass `lint` while its line now holds other text; `moved` lists the trace but not the change (`skills/paper/techniques/subject-repository.md`). The tool could print the old and new text of each anchored line. The trigger is a second re-pin where an anchor is found wrong by hand.
 
 **The trigger for a check, in use.** A check is due "before anything rests on the text" (`skills/paper/draft.md`, *How settled the text is*). The rule is new and untried: watch whether agents defer checks too long or check too early, and tighten the wording from what happens.
 
@@ -45,7 +45,7 @@ These were considered and left out, each for the reason given, so that they are 
 | Word, Overleaf, reference managers, formats other than LaTeX | One real need at a time; LaTeX and git are what the trace mechanism rests on |
 | A reply-letter procedure | The loop's dispositions, rendered for the editor with a `latexdiff`, are the reply (owner, 2026-11-21) |
 | A figures technique | A few sentences in `draft.md`; anything further is the paper's own practice, in its `AGENTS.md` |
-| A co-authors technique | Not yet met; a co-author's comments are a reader's, through `revise` |
+| A co-authors technique | A co-author's comments are a reader's, through `revise`, which served on the first paper with one |
 | Scoring, voting or debate between reviewers | Independent readers, a merge and the author's judgement did the job |
 | Lists of banned words; detection of AI-written prose | The stylist judges against this paper's intent and this author's style, not a generic list |
 | Tools for fields beyond astronomy | `ads.py` is astronomy's; the rule (export from an authority) is generic, and the DOI path serves other fields until someone needs more |

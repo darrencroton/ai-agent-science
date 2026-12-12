@@ -10,7 +10,7 @@ The practice has already moved on. More researchers use AI to write more of thei
 
 There are two responses. The first is to fight: ban, detect, punish. That is a losing battle. The second is to treat it as an opportunity: AI-enabled writing is coming whatever we do, so we should shape how it is done, and set the rules ourselves.
 
-This toolkit takes the second position. Its claim is that **a scientist can be fully responsible for a paper they did not type**, as an engineer is for code an agent wrote, provided every sentence stays answerable to its evidence and the decisions about the science, the argument and the voice stay with the scientist. The toolkit exists to make that practical.
+This toolkit takes the second position. Its claim is that **a scientist can be fully responsible for a paper they did not write**, as an engineer is for code an agent wrote, provided the scientist did the work that the paper reports, every sentence stays answerable to its evidence and the decisions about the science, the argument and the voice stay with the scientist. The toolkit exists to make that practical.
 
 ## Why Agents Need a Toolkit
 
@@ -20,7 +20,7 @@ Each gap has a part of the toolkit that answers it. For context and norms, the a
 
 ## What This Toolkit Is
 
-Instructions and briefs for an agent that writes a journal paper with a scientist, two small programs (one for the literature, one for the traces) and a LaTeX package for gaps, for use in an agent harness that reads skills, works with files and commands, and can give a second, fresh context the part of an independent reader.
+Instructions and briefs for an agent that writes a journal paper with a scientist, three small scripts (two for the literature, one for the traces) and a LaTeX package for gaps, for use in an agent harness that reads skills, works with files and commands, and can give a second, fresh context the part of an independent reader.
 
 It makes the scientist the orchestrator of the writing, as a software engineer manages a developer. The scientist decides; the agents do the legwork; independent readers check what the agents produced.
 
@@ -32,7 +32,7 @@ Its parts stand alone. Searching the literature, framing a question and each ind
 
 Eight commitments define it. The rules that carry them out are in `skills/_shared/core.md`, which every agent reads; the record a paper keeps is set out in `skills/paper/workspace.md`.
 
-1. **Trace or gap.** Every checkable statement has its primary source beside it, or an open gap that stays visible until it is closed. There is no third option, and a gap fails the final build.
+1. **Trace or gap.** Every verifiable statement has its primary source beside it, or an open gap that stays visible until it is closed. There is no third option, and a gap fails the final build.
 
 2. **References come from an authority.** Bibliographic records are exported verbatim from an authority (a literature database, arXiv or a DOI), never composed by a model, and a paper is cited only for what the agent opened and read in it.
 
@@ -50,13 +50,15 @@ Eight commitments define it. The rules that carry them out are in `skills/_share
 
 Four of them carry an engineering practice over to prose: the trace and its independent check (1 and 3), the owner who decides (5) and the history (8). The other four answer what prose needs and code does not: references and results that a model can invent (2 and 6), a claim that outruns its test (4), and a cut that drops a fact unseen (7).
 
+The paper that proposes the framework behind the toolkit (in preparation) states the same ideas as one principle, three roles with two fixed rules, and six practices: Context, Shape, Source, Check, Record and Follow. Context and Follow are not commitments here: they are answered by *Why Agents Need a Toolkit*, above, and by the toolkit's work beside the science as it develops.
+
 ## The Roles
 
-**The scientist, the orchestrator.** Owns the intent, the argument, the framing and their own voice. Says why the work was done, answers the agents' questions, and audits the result by opening sources, not by proofreading. The toolkit never certifies anything in the scientist's place.
+**The scientist, the orchestrator.** Owns the intent, the argument, the framing and their own voice. Says why the work was done, answers the agents' questions, and, before the paper is submitted, reads the whole of it and opens every source. The toolkit never certifies anything in the scientist's place.
 
 **The agents, the developers.** They draft one section at a time from sources they have opened, search the literature, and keep the records. They own no decision about the science, the framing or the voice.
 
-**The independent readers, the reviewers.** They work from separate briefs, each a fresh context that did not write the text, and at a milestone another model reads where one is available. Each brief asks one of four questions: does each sentence say what its source says, does each claim follow from its test, does the paper read well in the author's voice, would a referee accept it.
+**The independent readers, the reviewers.** They work from separate briefs, each a fresh context that did not write the text, and at a milestone one runs on another provider's model, or is a colleague, where one is available. Each brief asks one of four questions: does each sentence say what its source says, does each claim follow from its test, does the paper read well in the author's voice, would a referee accept it.
 
 ## A Parallel with Code Written by AI
 
@@ -70,7 +72,7 @@ A programmer whose agent writes most of the code is still responsible for it, an
 | Version control: who changed what, and why | The record of sources, checks and decisions |
 | Pinned dependencies and reproducible builds | Sources read at a recorded version |
 
-The engineer is trusted because the code passes tests they understand, has been read by someone else, and has a history they can explain, not because they typed it. A scientist can earn the same trust for a paper.
+The engineer is trusted because the code passes tests they understand, has been read by someone else, and has a history they can explain, not because they wrote it. A scientist can earn the same trust for a paper.
 
 The parallel is not exact. A test gives the same answer each time it is run. The trace is only the test's fixture: the run is a reader's comparison of the sentence with its source, and that is a judgement.
 
@@ -90,7 +92,7 @@ The parallel is not exact. A test gives the same answer each time it is run. The
 
 2. **Grow only where use shows a genuine gap or friction.** The toolkit is simple, transparent and connected, and adds a part only when real use shows that something is missing or in the way. What waits, and what was decided against, is recorded in `docs/BACKLOG.md`.
 
-3. **Responsibility, not keystrokes.** What matters is whether the scientist can answer for every sentence, not who typed it.
+3. **Responsibility, not who wrote the words.** What matters is whether the scientist can answer for every sentence, not who wrote it.
 
 4. **A map, not a pipeline.** A small core is always read; everything else is read when its case arises. What a use requires is fixed: a claim is independently checked before anything rests on it, and the whole paper before it is submitted. When and how much is read before then is the scientist's call.
 
@@ -104,14 +106,14 @@ The parallel is not exact. A test gives the same answer each time it is run. The
 
 **Guaranteed mechanically.** In final mode each gap the typesetter reads raises an error, which fails the build as the workspace runs it. The trace tool checks the structure of traces (anchors, pins, paths and citation keys), reports, by a loose comparison, a quoted phrase it cannot find in the text its trace names, names each trace lost in a change or moved to another file, and flags sections changed since their check stamps. The literature tool writes a reference as the authority returned it; nothing later compares the bibliography with that export. The trace tool lists every trace beside the text it supports for the author's audit, and draws a random sample with which to test the independent reader's check.
 
-**Claimed as judgement, not mechanism.** Whether a checkable sentence was left with neither trace nor gap, whether a source says what the sentence says, whether a claim follows from its test, whether the paper reads well, and whether a referee would accept it. The readers' findings are leads, and the decisions are the author's.
+**Claimed as judgement, not mechanism.** Whether a verifiable sentence was left with neither trace nor gap, whether a source says what the sentence says, whether a claim follows from its test, whether the paper reads well, and whether a referee would accept it. The readers' findings are leads, and the decisions are the author's.
 
 **Not claimed at all.**
 
 - The readers are only as good as the models behind them, and the author's own audit is the last check.
 - It does not make the science right. A source beside a sentence gives somewhere to check; an independent reader checks that the source supports it; neither shows that the source is right or the result matters.
 - It does not stop a determined fraud. It makes careless work visible, and does not defend against an author who fabricates a coherent record.
-- It does not make writing free. It moves the cost from typing to checking and deciding.
+- It does not make writing free. It moves the cost from drafting to checking and deciding.
 - Confidentiality remains the author's judgement. Sources, drafts and reviews may pass through a model provider, and unpublished data and manuscripts under review are subject to the journal's rules.
 
 ## Non-Goals

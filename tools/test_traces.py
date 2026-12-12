@@ -189,6 +189,18 @@ class TestParsing(unittest.TestCase):
         )
         self.assertEqual([k for k, _, _ in got], ["commit", "key"])
 
+    def test_key_ending_in_a_period(self):
+        dotted = "2024NatRP...6..151."
+        self.assertEqual(
+            self.kinds(f"{dotted} p. 151", [dotted]), [("key", dotted, [])]
+        )
+        self.assertEqual(self.kinds(f"({dotted}).", [dotted]), [("key", dotted, [])])
+        self.assertEqual(
+            self.kinds("see good2020.", ["good2020"]), [("key", "good2020", [])]
+        )
+        both = [dotted, dotted[:-1]]
+        self.assertEqual(self.kinds(f"{dotted}.", both), [("key", dotted, [])])
+
     def test_gaps_with_nested_braces_and_comments_ignored(self):
         text = "a \\gap{q}{why \\texttt{x}?\n  really} b\n% \\gap{todo}{commented}\n"
         self.assertEqual(

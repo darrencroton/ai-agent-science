@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Trace inventory and lint for a paper workspace. Python standard library only.
 
-Every checkable sentence of the paper carries a `% src:` comment naming its
+Every verifiable sentence of the paper carries a `% src:` comment naming its
 primary source (a "trace") or a `\\gap{kind}{note}` marker. Seven commands read
 them, from the workspace root (the working directory):
 
@@ -292,7 +292,10 @@ def anchors(body, roots, keys):
     for raw in re.split(r"[\s;,]+", body):
         if not raw:
             continue
-        tok = raw.replace("\0", ",").lstrip(LEAD).split("(")[0].rstrip(TRAIL)
+        cand = raw.replace("\0", ",").lstrip(LEAD).split("(")[0]
+        tok = cand.rstrip(TRAIL)
+        # an ADS bibcode can end in "." (an unsigned item): try the key with it kept
+        dotted = tok + "." if cand[len(tok) :].startswith(".") else tok
         m = LINE_RE.match(tok)
         if m and out and out[-1][0] == "path":
             out[-1][2].extend(int(n) for n in m.groups() if n)
@@ -302,8 +305,8 @@ def anchors(body, roots, keys):
             m = PATH_RE.match(tok)
             lines = [int(n) for n in (m.group("a"), m.group("b")) if n]
             out.append(("path", m.group("p"), lines))
-        elif tok in keys:
-            out.append(("key", tok, []))
+        elif dotted in keys or tok in keys:
+            out.append(("key", dotted if dotted in keys else tok, []))
         elif tok == "search":
             out.append(("search", tok, []))
     return out
