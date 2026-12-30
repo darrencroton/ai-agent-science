@@ -22,7 +22,7 @@ Across the modes:
 - Every mode also reads `paper/style.md` if the paper has one, and `paper/field.md` if it exists (plan and section modes need only its story lines of the exemplars).
 - Outline and milestone modes may also read the exemplar papers themselves and the author's own papers that `style.md` names, from `paper/lit/pdf/`: voice and narrative are learnt from whole papers, not from a digest.
 - A second or later milestone round names the earlier rounds' `dispositions.md`, so that a proposal the author declined is not made again.
-- A preference the author confirms becomes a line of `paper/outline.md` or a line, with its example, of `paper/style.md` (`skills/paper/workspace.md`, *What the author says*).
+- A preference the author confirms becomes a line of `paper/outline.md` or a line, with its example, of `paper/style.md` (`skills/paper/workspace.md`, *What the author says*); one confirmed for all their papers also goes to their general sheet (`skills/paper/techniques/style-sheet.md`).
 - Lengths: a milestone report at most two pages beyond its reverse outline; a structure report at most two pages beyond its reverse outline and idea map; a section report one page beyond its reverse outline; a plan or outline report half a page.
 - For structure mode the session may give the reader a listing of the phrases and near-identical sentences the sections share, made as a check under `paper/checks/` (core rule 6); it finds shared words, not shared ideas.
 - A milestone read leaves a review record; any other read leaves one journal line with how many proposals were taken.

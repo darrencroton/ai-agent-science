@@ -35,6 +35,10 @@ You need an agent harness that reads `SKILL.md` skills and a workspace's `AGENTS
 3. For literature searches, give `tools/ads.py` an ADS/SciX token: in the macOS Keychain under the service `nasa-ads-api-token`, in `$ADS_API_TOKEN`, or in `~/.ads/dev_key`. `$ADS_DEV_KEY` and `$SCIX_API_TOKEN` are also read, and `$SCI_PAPER_ADS_BASE` points the script at another host serving the same API.
 4. Ask the agent to start a paper, for example: "Start a paper with the paper skill. The analysis is in this repository; two of the three results are final." The agent follows `skills/paper/start.md`: it makes the workspace from `skeleton/paper-workspace/`, links or copies the sources in, and asks why the work was done before it proposes any claim.
 
+## Your own voice
+
+The toolkit can write in your voice, learnt from papers you wrote yourself. It keeps a general style sheet for you in `voices/`, which git ignores, and offers it each time you start a paper; the preferences you confirm as general are added to it. To make one now: "Build my general style sheet with `skills/paper/techniques/style-sheet.md`, from these papers: ...". [`voices/README.md`](voices/README.md) says what it holds and how to back it up.
+
 ## Which file to read
 
 | To | Read |
@@ -78,7 +82,7 @@ They use only the Python standard library. Each one's `--help` is its full speci
 
 ## Developing the toolkit
 
-Edit and commit in a separate clone, and bring the installed copy forward with `git pull --ff-only`. Do not edit the installed copy. The scripts' tests run from the repository root with `python3 -m unittest discover -s tools -p 'test_*.py'`. Why the toolkit exists and the principles that govern its design are in [`docs/VISION.md`](docs/VISION.md); what waits, and what was decided against, is in [`docs/BACKLOG.md`](docs/BACKLOG.md).
+Edit and commit in a separate clone, and bring the installed copy forward with `git pull --ff-only`. Do not edit the installed copy, except for the sheets in `voices/`, which git ignores. The scripts' tests run from the repository root with `python3 -m unittest discover -s tools -p 'test_*.py'`. Why the toolkit exists and the principles that govern its design are in [`docs/VISION.md`](docs/VISION.md); what waits, and what was decided against, is in [`docs/BACKLOG.md`](docs/BACKLOG.md).
 
 ## Citing
 
