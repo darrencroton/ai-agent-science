@@ -23,7 +23,7 @@ One result per paragraph, in this order:
 1. **Point at the figure or table first**: `Figure~\ref{fig:x} shows...`. The reader is looking at it as they read.
 2. **Say what is seen**, in the plainest words.
 3. **Quantify it**: the number, range, slope or significance, with its trace or `\gap{number}`.
-4. **Say where it stops being true**: the bin where the statistics run out, the resolution limit, the redshift beyond which the sample is incomplete. A result with no stated limit reads as an overclaim.
+4. **Say where it stops being true**: the bin where the statistics run out, the resolution limit, the redshift beyond which the sample is incomplete. State the limit that affects the interpretation, once for the results that share it.
 
 - **Never state what the figure does not show.** The common failure is a true sentence, supported by the notes, that the cited figure does not display. Cite what does show it, or drop the reference.
 - **A comparison with earlier work is a fact here and an argument in discussion**: "steeper than the slope of `\citet{X}`" belongs here; why they differ does not.

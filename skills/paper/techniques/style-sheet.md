@@ -1,10 +1,14 @@
 # The style sheet
 
-How to build `paper/style.md`, the paper's style sheet, from the author's past writing. Read it once per paper, before the first section is drafted (a later paper by the same author may start from an earlier one's sheet), if the author wants the paper to sound like their own work. Not wanting it is a decision; a paper with no sheet is drafted in plain register. **Outside a paper**, give it samples of the author's writing and a place for the sheet; it returns the same sheet, for any document written in their voice. Read the samples given where the text below names the notebook, and skip what concerns a journal.
+How to build `paper/style.md`, the paper's style sheet, from the author's past writing. Read it once per paper, before the first section is drafted, if the author wants the paper to sound like their own work. Not wanting it is a decision; a paper with no sheet is drafted in plain register. **Outside a paper**, give it samples of the author's writing and a place for the sheet; it returns the same sheet, for any document written in their voice. Read the samples given where the text below names the notebook, and skip what concerns a journal.
 
 A sheet is at most about 2,400 words (`wc -w`), some four pages, because every drafter must read it whole. Voice is carried by examples, not adjectives: "formal but direct" gives a drafter nothing to act on.
 
 ## Choosing the papers
+
+Consult the author's earlier sheets, where there are any. Carry forward the preferences the author explicitly confirmed as general, and offer those that recur for confirmation. Leave behind the rules of a venue, a subject or a co-author. Where co-authors differ, the author settles whose voice leads on this paper.
+
+**Voice is learnt only from prose the author wrote.** A text an agent drafted or revised gives terms and notation, not voice, except for passages the author rewrote or names as a model. Record who wrote each sample.
 
 Ask the author for the papers, or whether the agent should choose. Where the author has them, use them from wherever they are kept. Where the agent chooses, search by first author or ORCID with the `literature` skill and **write the criteria into the sheet's header**:
 
@@ -32,8 +36,8 @@ Where the sources disagree (two papers differ in register, a note contradicts wh
 
 ## The author's edits
 
-What the author changes in the manuscript is the most direct evidence of their voice, and outranks the papers the sheet was built from. Once the author's edits are committed, the session reads them against the sheet. An edit that shows a preference becomes a rule, or amends one, with its before and after as the example, in a part of the sheet headed as the author's own and read first. Until the author confirms it, such a rule is marked provisional and shown to them with the edit it comes from. A rule an edit contradicts is changed or removed, the newer winning; where the intent is unclear, the author is asked, with the two examples side by side. A habit the author has corrected is not written again. The sheet keeps rules, not a log of edits (git holds the edits), so that it stays within its length and is read whole. A word absent from the corpus is not evidence of a dislike: a *To avoid* entry inferred from absence says so, and the author's own use of the word removes it.
+What the author changes in the manuscript is the most direct evidence of their voice, and outranks the papers the sheet was built from. Once the author's edits are committed, the session reads them against the sheet. An edit that shows a preference becomes a rule, or amends one, with its before and after as the example, in a part of the sheet headed as the author's own and read first. Until the author confirms it, such a rule is marked provisional and shown to them with the edit it comes from. A rule an edit contradicts is changed or removed, the newer winning; where the intent is unclear, the author is asked, with the two examples side by side. A habit the author has corrected is not written again. The sheet keeps rules, not a log of edits (git holds the edits), so that it stays within its length and is read whole. After each update, count it, merge rules that overlap, and leave a correction that belongs to one passage in the review record; a preference the author has stated stays, even if stated once. A word absent from the corpus is not evidence of a dislike: a *To avoid* entry inferred from absence says so, and the author's own use of the word removes it.
 
 ## Testing it
 
-Give a drafter only the sheet and a paragraph's content. If the author must restyle the result, the sheet lacks an example for that kind of paragraph: add one. A passage the author rewrites for its voice during revision is the same signal (*The author's edits*).
+Where the voice is uncertain, offer the author a representative paragraph or section early, and use their corrections to revise the rules or examples where needed. A passage the author rewrites for its voice during revision is the same signal (*The author's edits*).
