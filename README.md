@@ -1,10 +1,21 @@
 # ai-agent-science
 
-Agent skills for writing a scientific paper with AI agents, so that its author can answer for every sentence in it, and for using parts of that work on their own: a literature search, the framing of a question, or an independent reading of a document, claim, or result. The toolkit is a set of Markdown instructions (skills) for an agent harness (the software that hosts the agent), three Python scripts, and a LaTeX package.
+Agent skills for writing a scientific paper with AI agents, so that its author can answer for every sentence in it. Parts of the toolkit can also be used on their own: a literature search, the framing of a question, or an independent reading of a document, claim, or result. The toolkit is a set of Markdown instructions (skills) for an agent harness (the software that hosts the agent), three Python scripts, and a LaTeX package.
+
+This toolkit complements [ai-agent-coder](https://github.com/darrencroton/ai-agent-coder), skills for software engineering with AI agents. Each works without the other. The agent that writes a paper here does not run the analysis that the paper reports. A campaign run with ai-agent-coder is one way to do that work, and it returns findings with their evidence.
 
 ## The idea
 
-The toolkit implements the framework proposed in *A proposed framework for writing science with AI agents* (D. J. Croton and L. C. P. Croton, in preparation). Its principle is that the author is accountable for every sentence, regardless of how it was written, provided that the author did the work that the paper reports. The author decides the argument, claims, and wording, a drafter writes, and an independent reader checks; no text counts as checked until such a reader has verified it. Six practices carry this out: *Context* (the field's norms and, if wanted, the author's voice are written down for the agents), *Shape* (length and narrative are planned before the prose), *Source* (every verifiable statement is traced to its primary source or marked as a gap), *Check* (an independent reader re-opens each source and tests each claim's strength against its evidence), *Record* (git and a log of decisions show who did what), and *Follow* (the text keeps pace as the science changes). Together they show what is missing, such as a claim with no test or a number that no output produces, and hand it to the author to act on.
+The toolkit implements the framework proposed in *A proposed framework for writing science with AI agents* (D. J. Croton and L. C. P. Croton, in preparation). Its principle is that the author is accountable for every sentence, regardless of how it was written, provided that the author did the work that the paper reports. The author decides the argument, claims, and wording, a drafter writes, and an independent reader checks. No text counts as checked until such a reader has verified it. Six practices carry this out:
+
+- *Context*: the field's norms and, if wanted, the author's voice are written down for the agents.
+- *Shape*: length and narrative are planned before the prose.
+- *Source*: every verifiable statement is traced to its primary source or marked as a gap.
+- *Check*: an independent reader re-opens each source and tests each claim's strength against its evidence.
+- *Record*: git and a log of decisions show who did what.
+- *Follow*: the text keeps pace as the science changes.
+
+Together they show what is missing, such as a claim with no test or a number that no output produces, and hand it to the author to act on.
 
 A verifiable statement ([core rule 1](skills/_shared/core.md) says which) needs either a trace or a visible gap. A trace is a LaTeX comment beside it that names its source precisely enough to open in one step. A gap says what is still missing; it prints in red in a draft and fails the build in final mode.
 
@@ -26,14 +37,16 @@ The residual is below the noise \gap{number}{command that would measure the resi
 
 Every agent first reads `skills/_shared/core.md`, the seven rules that apply in any task, in a paper or outside one: trace or gap; references are exported, never composed; the writer does not check itself; a claim is worded no stronger than its test; the author owns the argument and their prose; read, do not run; and shorter, never by silent omission.
 
-## Installation
+## Requirements
 
 You need an agent harness that reads `SKILL.md` skills and a workspace's `AGENTS.md`, works with files and commands, and can give a second, fresh context the role of an independent reader (a subagent, or a second session you open yourself). It has been used in Claude Code, with readers also run in Codex CLI. You also need Python 3.8 or newer and git. Writing a paper needs a LaTeX distribution with `latexmk` and the `xcolor`, `marginnote`, `graphicx`, and `natbib` packages; the procedures also call `curl`, `latexpand`, `latexdiff`, and Ghostscript.
 
-1. Clone this repository somewhere permanent. That directory is the *installation root*.
-2. Link each of `skills/paper`, `skills/literature`, `skills/readers`, and `skills/frame` into your harness's skills directory (for Claude Code, `ln -s "$PWD/skills/paper" ~/.claude/skills/paper`, and so on). `skills/_shared/` is read by the skills and is not linked.
+## Installation
+
+1. Clone this repository somewhere permanent, and work from that directory, the *installation root*: `git clone https://github.com/darrencroton/ai-agent-science.git && cd ai-agent-science`.
+2. Link, do not copy, each of `skills/paper`, `skills/literature`, `skills/readers`, and `skills/frame` into your harness's skills directory (for Claude Code, `mkdir -p ~/.claude/skills`, then `ln -s "$PWD/skills/paper" ~/.claude/skills/paper`, and so on). The skills read each other's files, `skills/_shared/`, and `tools/` from the installation root, so a copied skill does not work, and `skills/_shared/` needs no link.
 3. For literature searches, give `tools/ads.py` an ADS/SciX token: in the macOS Keychain under the service `nasa-ads-api-token`, in `$ADS_API_TOKEN`, or in `~/.ads/dev_key`. `$ADS_DEV_KEY` and `$SCIX_API_TOKEN` are also read, and `$SCI_PAPER_ADS_BASE` points the script at another host serving the same API.
-4. Ask the agent to start a paper, for example: "Start a paper with the paper skill. The analysis is in this repository; two of the three results are final." The agent follows `skills/paper/start.md`: it makes the workspace from `skeleton/paper-workspace/`, links or copies the sources in, and asks why the work was done before it proposes any claim.
+4. Open your harness in the repository that holds your analysis and ask the agent to start a paper, for example: "Start a paper with the paper skill. The analysis is in this repository; two of the three results are final." The agent follows `skills/paper/start.md`: it makes the workspace from `skeleton/paper-workspace/`, links or copies the sources in, and asks why the work was done before it proposes any claim.
 
 ## Your own voice
 
@@ -78,7 +91,7 @@ They use only the Python standard library. Each one's `--help` is its full speci
 - **It does not make the science right,** and it does not defend against an author who fabricates a coherent record. It makes careless work visible.
 - **The readers are only as good as their models.** Where possible, run at least one reader on a different provider's model, or ask a colleague. The author reads the whole paper and opens every source before it is submitted.
 - **Material may pass through a model provider.** Whether that is acceptable for unpublished data or a manuscript under review is the author's decision, within the journal's rules.
-- **It is in development.** Two papers are being written with it, and neither has yet been submitted.
+- **It is in development.** It is being used to write papers, and none has yet been published.
 
 ## Developing the toolkit
 
@@ -86,7 +99,7 @@ Edit and commit in a separate clone, and bring the installed copy forward with `
 
 ## Citing
 
-Please cite the archived release, [doi:10.5281/zenodo.24649391](https://doi.org/10.5281/zenodo.24649391).
+Please cite the archived release, [doi:10.5281/zenodo.24649390](https://doi.org/10.5281/zenodo.24649390). This DOI covers every version and leads to the latest.
 
 ## Licence
 

@@ -4,7 +4,7 @@ Small, real items that are not being done now and must not be forgotten. The too
 
 ## Waiting for friction
 
-**Installing for a second user.** The README's *Getting started* has been followed only by the toolkit's owner. The test, when someone else installs it, is that they get from the README to a started paper without help; what they trip on decides the fix.
+**Installing for a second user.** The README's *Installation* has been followed only by the toolkit's owner. The test, when someone else installs it, is that they get from the README to a started paper without help; what they trip on decides the fix.
 
 **A values file for the numbers a paper reports.** Proposed in the review of the toolkit on 2026-11-27 and held: a file of values written by a read-only script from the scientist's outputs, with a macro in the text, so that a number is never typed. No paper has yet shown the need, and a value's version, convention and meaning would still need a reader. The trigger is a results paper whose outputs are stable and machine-readable and whose numbers a check finds mistyped or stale.
 
